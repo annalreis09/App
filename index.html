@@ -109,7 +109,7 @@ function gql(query,variables){
   return job;
 }
 const FIELDS=`id idMal type format status episodes seasonYear startDate{year month day} title{romaji english native} coverImage{large} description(asHtml:false) genres nextAiringEpisode{episode}
-relations{edges{relationType node{id type format relations{edges{relationType node{id type format}}}}}}}`;
+relations{edges{relationType node{id type format relations{edges{relationType node{id type format}}}}}}`;
 async function search(q){
   const d=await gql(`query($q:String){Page(perPage:20){media(search:$q,type:ANIME,isAdult:false,sort:SEARCH_MATCH){id format status episodes seasonYear title{romaji english native} coverImage{large}}}}`,{q});
   return d.Page.media;
